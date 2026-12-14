@@ -7,5 +7,6 @@ include:
       - infra/compose.langfuse.vps.yaml
       - infra/compose.vps.traefik.yaml
       - infra/compose.dokploy.overlay.yaml
+      - infra/compose.dokploy.embedded-langfuse.yaml
       - infra/compose.dokploy.observability.yaml
     project_directory: ./infra

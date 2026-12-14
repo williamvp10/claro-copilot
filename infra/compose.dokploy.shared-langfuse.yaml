@@ -1,0 +1,21 @@
+# Only cut over after detached-state restore and trace verification.
+services:
+  api:
+    environment: &external-langfuse
+      LANGFUSE_BASE_URL: http://langfuse-web:3000
+    networks: &langfuse-client-networks
+      default: {}
+      langfuse-clients: {}
+  worker:
+    environment: *external-langfuse
+    networks: *langfuse-client-networks
+  call-evals:
+    environment: *external-langfuse
+    networks: *langfuse-client-networks
+  observability-ui:
+    networks:
+      langfuse-clients: {}
+networks:
+  langfuse-clients:
+    external: true
+    name: ${LANGFUSE_CLIENT_NETWORK:?Set the network shared with standalone Langfuse}
